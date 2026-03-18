@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roll'd — Verify Number</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'rolld-text': '#285648',
+            'rolld-bg': '#FEFBF2',
+            'rolld-cta': '#1B5E3B',
+            'rolld-green-light': '#C3D7C8',
+            'rolld-red': '#E93623',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="shared/styles.css">
+  <script src="shared/data.js"></script>
+  <script src="shared/components.js"></script>
+</head>
+<body x-data="{ ...sidebarComponent(), ...otpInput() }" x-init="init()" class="font-poppins">
+
+  <!-- Sidebar -->
+  <div x-html="renderSidebar()"></div>
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span class="font-semibold">9:41</span>
+    <span class="flex items-center gap-1 text-xs">
+      <span>●●●●</span>
+      <span>WiFi</span>
+      <span>&#128267;</span>
+    </span>
+  </div>
+
+  <!-- URL Bar -->
+  <div class="url-bar">rolld.orderup.com</div>
+
+  <!-- Hamburger Menu -->
+  <div class="px-4 pt-3">
+    <button @click="toggle()" class="text-rolld-text">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Page Content -->
+  <div class="px-6 pt-8">
+
+    <!-- Heading -->
+    <h1 class="text-2xl font-bold text-gray-900 mb-2">Verify your number</h1>
+
+    <!-- Subtext -->
+    <p class="text-sm text-gray-500 mb-10">
+      Enter the 6-digit code sent to your number, <span class="font-medium text-gray-700">+61 890 291 87</span>
+      <a href="signin.html" class="text-rolld-cta font-semibold ml-1 underline-offset-2 hover:underline">Change</a>
+    </p>
+
+    <!-- OTP Input Boxes -->
+    <div class="flex justify-center gap-3 mb-8">
+      <template x-for="(d, i) in digits" :key="i">
+        <input
+          :x-ref="'digit' + i"
+          type="text"
+          inputmode="numeric"
+          maxlength="1"
+          x-model="digits[i]"
+          @input="handleInput(i, $event)"
+          @keydown="handleKeydown(i, $event)"
+          class="w-12 h-14 text-center text-xl font-semibold border-2 border-gray-300 rounded-lg bg-white outline-none transition-colors duration-200 focus:border-rolld-cta focus:ring-1 focus:ring-rolld-cta"
+        >
+      </template>
+    </div>
+
+    <!-- Resend Timer -->
+    <div class="text-center text-sm text-gray-500">
+      <template x-if="!canResend">
+        <p>Didn't receive it? <span class="font-medium text-gray-700">Resend code in <span x-text="formattedTimer" class="font-semibold text-rolld-text"></span></span></p>
+      </template>
+      <template x-if="canResend">
+        <p>Didn't receive it? <button @click="startTimer()" class="text-rolld-cta font-semibold underline-offset-2 hover:underline cursor-pointer">Resend</button></p>
+      </template>
+    </div>
+
+  </div>
+
+</body>
+</html>

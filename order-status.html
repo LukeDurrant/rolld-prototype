@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Order Status — Roll'd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="shared/styles.css">
+  <script src="shared/data.js"></script>
+  <script src="shared/components.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'rolld-text': '#285648',
+            'rolld-bg': '#FEFBF2',
+            'rolld-cta': '#1B5E3B',
+            'rolld-green-light': '#C3D7C8',
+            'rolld-red': '#E93623',
+          },
+          fontFamily: { sans: ['Poppins', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+</head>
+<body x-data="sidebarComponent()" class="bg-rolld-bg">
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span class="font-semibold">9:41</span>
+    <div class="flex items-center gap-1">
+      <span>||||</span>
+      <span>WiFi</span>
+      <span>🔋</span>
+    </div>
+  </div>
+
+  <!-- URL Bar -->
+  <div class="url-bar">rolld.orderup.com</div>
+
+  <!-- Header -->
+  <div class="bg-rolld-text text-white flex items-center px-4 py-3">
+    <a href="index.html" class="text-white text-xl mr-3">&larr;</a>
+    <span class="flex-1 text-center font-semibold text-base">Order status</span>
+    <div class="w-6"></div>
+  </div>
+
+  <!-- Hero Image -->
+  <div class="w-full h-[200px] overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=430&h=200&fit=crop"
+         alt="Food" class="w-full h-full object-cover">
+  </div>
+
+  <!-- Order Status Content -->
+  <div class="px-5 py-6 page-content">
+
+    <!-- Status Heading -->
+    <div class="text-center mb-6">
+      <h1 class="text-xl font-bold text-gray-900">Order is ready</h1>
+      <p class="text-sm text-gray-500 mt-1">Your order is ready</p>
+    </div>
+
+    <!-- Progress Steps -->
+    <div class="flex items-start mb-8 px-4">
+      <!-- Step 1: Placed -->
+      <div class="progress-step">
+        <div class="progress-dot done">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <span class="text-xs text-gray-500 mt-1">Placed</span>
+      </div>
+
+      <!-- Line -->
+      <div class="progress-line done"></div>
+
+      <!-- Step 2: Preparing -->
+      <div class="progress-step">
+        <div class="progress-dot done flex items-center justify-center">
+          <span class="text-sm font-bold">94</span>
+        </div>
+        <span class="text-xs text-gray-500 mt-1">Preparing</span>
+      </div>
+
+      <!-- Line -->
+      <div class="progress-line done"></div>
+
+      <!-- Step 3: Ready -->
+      <div class="progress-step">
+        <div class="progress-dot done">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <span class="text-xs text-gray-500 mt-1">Ready</span>
+      </div>
+    </div>
+
+    <!-- Order Details -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm space-y-4">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-2 text-sm text-gray-600">
+          <span>📍</span>
+          <span>Pick up</span>
+        </div>
+        <span class="text-sm font-medium text-rolld-text">Roll'd Geelong 📍</span>
+      </div>
+
+      <div class="border-t border-gray-100"></div>
+
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-2 text-sm text-gray-600">
+          <span>📅</span>
+          <span>Schedule</span>
+        </div>
+        <span class="text-sm font-medium">Nov 6, 12pm</span>
+      </div>
+
+      <div class="border-t border-gray-100"></div>
+
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-2 text-sm text-gray-600">
+          <span>📋</span>
+          <span>Order number</span>
+        </div>
+        <span class="text-sm font-medium">12345</span>
+      </div>
+
+      <div class="border-t border-gray-100"></div>
+
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-2 text-sm text-gray-600">
+          <span>💳</span>
+          <span>Total</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded">VISA</span>
+          <span class="text-sm font-bold">$47.39</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- View Order Details Button -->
+    <div class="mt-6">
+      <a href="index.html" class="block w-full text-center py-4 border-2 border-rolld-cta text-rolld-cta rounded-full font-semibold text-base hover:bg-rolld-cta hover:text-white transition-colors">
+        View order details
+      </a>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div x-html="renderSidebar()"></div>
+
+</body>
+</html>

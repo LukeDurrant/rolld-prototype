@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BBQ Chicken Bao — Roll'd</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'rolld-text': '#285648',
+            'rolld-bg': '#FEFBF2',
+            'rolld-cta': '#1B5E3B',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="shared/styles.css">
+  <script src="shared/data.js"></script>
+  <script src="shared/components.js"></script>
+</head>
+<body
+  x-data="productDetail(PRODUCTS.find(p => p.id === 'bbq-chicken-bao'))"
+  class="page-content"
+  x-cloak
+>
+
+  <!-- Hero Image -->
+  <div class="relative">
+    <img
+      :src="product.image"
+      alt="BBQ Chicken Bao"
+      class="w-full h-[250px] object-cover"
+      style="border-radius: 0 0 24px 24px;"
+    >
+
+    <!-- Back button -->
+    <a href="category.html" class="absolute top-4 left-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </a>
+
+    <!-- Share / Bookmark icons -->
+    <div class="absolute top-4 right-4 flex gap-2">
+      <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+        </svg>
+      </button>
+      <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Product Info -->
+  <div class="px-5 pt-5">
+    <h1 class="text-2xl font-bold text-gray-900" x-text="product.name"></h1>
+    <p class="text-sm text-gray-500 mt-2 leading-relaxed" x-text="product.description"></p>
+
+    <!-- Rating -->
+    <div class="mt-3 flex items-center gap-2">
+      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-50 text-sm font-medium text-amber-700 border border-amber-200">
+        <span x-text="product.rating"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-400" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <span class="text-amber-600" x-text="product.reviews + ' Reviews'"></span>
+      </span>
+    </div>
+
+    <!-- Divider -->
+    <div class="border-b border-gray-200 my-5"></div>
+  </div>
+
+  <!-- Size Modifier (Radio) -->
+  <div class="px-5 mb-4" x-show="product.modifiers">
+    <template x-for="(modifier, mIdx) in product.modifiers" :key="mIdx">
+      <div class="mb-4">
+        <!-- Section Header -->
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-base font-semibold text-gray-900" x-text="modifier.name"></h3>
+          <span
+            x-show="modifier.required"
+            class="text-xs font-medium px-2 py-0.5 rounded-full bg-red-50 text-red-500 border border-red-200"
+          >Required</span>
+        </div>
+        <p x-show="modifier.required" class="text-xs text-gray-400 mb-3">Select 1</p>
+        <p x-show="!modifier.required" class="text-xs text-gray-400 mb-3">Select as many as you like</p>
+
+        <!-- Options -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm">
+          <template x-for="(option, oIdx) in modifier.options" :key="oIdx">
+            <div
+              class="modifier-option px-4 cursor-pointer"
+              :class="oIdx === modifier.options.length - 1 ? 'border-b-0' : ''"
+              @click="modifier.type === 'radio' ? selectedSize = oIdx : toggleAddon(oIdx)"
+            >
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-medium text-gray-800" x-text="option.name"></span>
+                  <span x-show="option.calories" class="text-xs text-gray-400" x-text="option.calories"></span>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span
+                  class="text-sm text-gray-500"
+                  x-text="option.price === 0 ? '' : '+$' + option.price.toFixed(2)"
+                ></span>
+
+                <!-- Radio button (for type=radio) -->
+                <template x-if="modifier.type === 'radio'">
+                  <div
+                    class="w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all"
+                    :class="selectedSize === oIdx ? 'border-rolld-cta bg-rolld-cta' : 'border-gray-300'"
+                  >
+                    <div
+                      x-show="selectedSize === oIdx"
+                      class="w-2 h-2 rounded-full bg-white"
+                    ></div>
+                  </div>
+                </template>
+
+                <!-- Checkbox (for type=checkbox) -->
+                <template x-if="modifier.type === 'checkbox'">
+                  <div
+                    class="w-5 h-5 rounded flex items-center justify-center border-2 transition-all"
+                    :class="isAddonSelected(oIdx) ? 'border-rolld-cta bg-rolld-cta' : 'border-gray-300'"
+                  >
+                    <svg
+                      x-show="isAddonSelected(oIdx)"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-3 w-3 text-white"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </template>
+  </div>
+
+  <!-- Spacer for sticky bar -->
+  <div class="h-8"></div>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="sticky-cta">
+    <div class="flex items-center gap-3">
+      <!-- Quantity Control -->
+      <div class="flex items-center bg-gray-100 rounded-full">
+        <button
+          @click="decrement()"
+          class="w-10 h-10 flex items-center justify-center text-gray-600 text-xl font-medium rounded-full hover:bg-gray-200 transition-colors"
+          :class="qty <= 1 ? 'opacity-40 cursor-not-allowed' : ''"
+        >
+          &minus;
+        </button>
+        <span class="w-8 text-center font-semibold text-gray-900" x-text="qty"></span>
+        <button
+          @click="increment()"
+          class="w-10 h-10 flex items-center justify-center text-gray-600 text-xl font-medium rounded-full hover:bg-gray-200 transition-colors"
+        >
+          +
+        </button>
+      </div>
+
+      <!-- Add to Cart Button -->
+      <button
+        class="flex-1 py-4 rounded-full font-semibold text-white text-base"
+        style="background: var(--rolld-cta);"
+        @click="window.location.href='cart.html'"
+      >
+        Add (<span x-text="qty"></span>) &mdash; $<span x-text="totalPrice"></span>
+      </button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+  <style>
+    [x-cloak] { display: none !important; }
+  </style>
+</body>
+</html>

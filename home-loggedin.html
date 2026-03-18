@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roll'd — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'rolld-text': '#285648',
+            'rolld-bg': '#FEFBF2',
+            'rolld-cta': '#1B5E3B',
+            'rolld-green-light': '#C3D7C8',
+            'rolld-red': '#E93623',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="shared/styles.css">
+  <script src="shared/data.js"></script>
+  <script src="shared/components.js"></script>
+</head>
+<body x-data="{ ...sidebarComponent(), ...tabSwitcher('home') }" class="font-poppins">
+
+  <!-- Sidebar -->
+  <div x-html="renderSidebar()"></div>
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span class="font-semibold">9:41</span>
+    <span class="flex items-center gap-1 text-xs">
+      <span>●●●●</span>
+      <span>WiFi</span>
+      <span>&#128267;</span>
+    </span>
+  </div>
+
+  <!-- URL Bar -->
+  <div class="url-bar">rolld.orderup.com</div>
+
+  <!-- Header -->
+  <div style="background: var(--rolld-text);" class="px-4 pb-4 pt-2">
+    <div class="flex items-center justify-between mb-3">
+      <button @click="toggle()" class="text-white text-2xl leading-none">&#9776;</button>
+      <button class="pill bg-white text-sm" style="color: var(--rolld-text);">
+        Pick up <span class="text-xs">&#9662;</span>
+      </button>
+      <div class="w-7"></div>
+    </div>
+    <button class="flex items-center justify-center gap-2 text-white text-sm w-full opacity-90 hover:opacity-100 transition">
+      <span>&#127978;</span>
+      <span>Roll'd Geelong</span>
+      <span class="text-xs">&#9662;</span>
+    </button>
+  </div>
+
+  <!-- Page Content -->
+  <div class="pb-6">
+
+    <!-- Greeting + Loyalty Badge -->
+    <div class="flex items-center justify-between px-4 py-4">
+      <h2 class="text-lg font-bold" style="color: var(--rolld-text);">Hi Adeline!</h2>
+      <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-white text-sm font-semibold"
+           style="background: var(--rolld-cta);">
+        <span class="text-base">&#128176;</span>
+        <span>$2</span>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="px-4 mb-4">
+      <a href="search.html"
+         class="flex items-center gap-3 w-full px-4 py-3 bg-white rounded-xl border border-gray-200 text-gray-400 text-sm hover:border-gray-300 transition">
+        <svg class="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
+        </svg>
+        <span>Search for dishes...</span>
+      </a>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="px-4 mb-5">
+      <div class="scroll-x">
+        <template x-for="cat in CATEGORIES.slice(0, 4)" :key="cat.id">
+          <button class="cat-tab"
+                  :class="isActive(cat.id) ? 'active' : ''"
+                  @click="setTab(cat.id)"
+                  x-text="cat.name">
+          </button>
+        </template>
+      </div>
+    </div>
+
+    <!-- Home Tab: Show all products -->
+    <div x-show="isActive('home')" x-transition class="px-4 mb-6">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold" style="color: var(--rolld-text);">Popular menu</h3>
+        <a href="category.html" class="text-sm font-semibold" style="color: var(--rolld-cta);">See menu</a>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <template x-for="product in PRODUCTS" :key="product.id">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm">
+            <img :src="product.image" :alt="product.name" class="w-full h-[140px] object-cover rounded-t-2xl">
+            <div class="p-3">
+              <p class="text-sm font-semibold leading-tight mb-0.5" x-text="product.name" style="color: var(--rolld-text);"></p>
+              <p class="text-xs text-gray-400 mb-1.5" x-text="product.category + ' · ' + product.calories + ' ' + product.calUnit"></p>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold" style="color: var(--rolld-red);" x-text="'$' + product.price.toFixed(2)"></span>
+                <a href="product.html"
+                   class="text-xs font-semibold px-4 py-1.5 rounded-full border-2 transition hover:bg-rolld-cta hover:text-white"
+                   style="border-color: var(--rolld-cta); color: var(--rolld-cta);">
+                  Add
+                </a>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- Meal Deals Tab -->
+    <div x-show="isActive('meal-deals')" x-transition class="px-4 mb-6">
+      <h3 class="text-base font-bold mb-3" style="color: var(--rolld-text);">Meal deals</h3>
+      <div class="grid grid-cols-2 gap-3">
+        <template x-for="product in PRODUCTS.filter(p => p.category === 'Meal deals')" :key="product.id">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm">
+            <div class="relative">
+              <div class="w-full h-[140px] rounded-t-2xl overflow-hidden" style="background: linear-gradient(135deg, #FFC107 0%, #FF9800 100%);">
+                <img :src="product.image" :alt="product.name" class="w-full h-full object-cover mix-blend-multiply opacity-90">
+              </div>
+            </div>
+            <div class="p-3">
+              <p class="text-sm font-semibold leading-tight mb-0.5" x-text="product.name" style="color: var(--rolld-text);"></p>
+              <p class="text-xs text-gray-400 mb-1.5">Meal deals · <span x-text="product.calories + ' ' + product.calUnit"></span></p>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold" style="color: var(--rolld-red);" x-text="'$' + product.price.toFixed(2)"></span>
+                <a href="product.html"
+                   class="text-xs font-semibold px-4 py-1.5 rounded-full border-2 transition hover:bg-rolld-cta hover:text-white"
+                   style="border-color: var(--rolld-cta); color: var(--rolld-cta);">
+                  Add
+                </a>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- Pho Tab -->
+    <div x-show="isActive('pho')" x-transition class="px-4 mb-6">
+      <h3 class="text-base font-bold mb-3" style="color: var(--rolld-text);">Pho</h3>
+      <div class="grid grid-cols-2 gap-3">
+        <template x-for="product in PRODUCTS.filter(p => p.category === 'Pho')" :key="product.id">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm">
+            <img :src="product.image" :alt="product.name" class="w-full h-[140px] object-cover rounded-t-2xl">
+            <div class="p-3">
+              <p class="text-sm font-semibold leading-tight mb-0.5" x-text="product.name" style="color: var(--rolld-text);"></p>
+              <p class="text-xs text-gray-400 mb-1.5" x-text="'Pho · ' + product.calories + ' ' + product.calUnit"></p>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold" style="color: var(--rolld-red);" x-text="'$' + product.price.toFixed(2)"></span>
+                <a href="product.html"
+                   class="text-xs font-semibold px-4 py-1.5 rounded-full border-2 transition hover:bg-rolld-cta hover:text-white"
+                   style="border-color: var(--rolld-cta); color: var(--rolld-cta);">
+                  Add
+                </a>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- Noodles Tab -->
+    <div x-show="isActive('noodles')" x-transition class="px-4 mb-6">
+      <h3 class="text-base font-bold mb-3" style="color: var(--rolld-text);">Noodles</h3>
+      <div class="grid grid-cols-2 gap-3">
+        <template x-for="product in PRODUCTS.filter(p => p.category === 'Noodles')" :key="product.id">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm">
+            <img :src="product.image" :alt="product.name" class="w-full h-[140px] object-cover rounded-t-2xl">
+            <div class="p-3">
+              <p class="text-sm font-semibold leading-tight mb-0.5" x-text="product.name" style="color: var(--rolld-text);"></p>
+              <p class="text-xs text-gray-400 mb-1.5" x-text="'Noodles · ' + product.calories + ' ' + product.calUnit"></p>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold" style="color: var(--rolld-red);" x-text="'$' + product.price.toFixed(2)"></span>
+                <a href="product.html"
+                   class="text-xs font-semibold px-4 py-1.5 rounded-full border-2 transition hover:bg-rolld-cta hover:text-white"
+                   style="border-color: var(--rolld-cta); color: var(--rolld-cta);">
+                  Add
+                </a>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+      <!-- Empty state for Noodles since no products have that category -->
+      <template x-if="PRODUCTS.filter(p => p.category === 'Noodles').length === 0">
+        <div class="text-center py-12 text-gray-400">
+          <p class="text-4xl mb-2">&#127836;</p>
+          <p class="text-sm font-medium">No noodle dishes available yet</p>
+        </div>
+      </template>
+    </div>
+
+    <!-- Recently Ordered Section (shown on Home tab) -->
+    <div x-show="isActive('home')" x-transition class="px-4 mb-6">
+      <h3 class="text-base font-bold mb-3" style="color: var(--rolld-text);">Recently ordered</h3>
+      <div class="scroll-x">
+        <template x-for="(item, i) in RECENTLY_ORDERED" :key="i">
+          <div class="w-[140px] min-w-[140px] bg-white rounded-2xl overflow-hidden shadow-sm text-center pb-3">
+            <img :src="item.image" :alt="item.name" class="w-full h-[100px] object-cover">
+            <div class="px-2 pt-2">
+              <p class="text-xs font-semibold leading-tight mb-0.5" x-text="item.name" style="color: var(--rolld-text);"></p>
+              <p class="text-[10px] text-gray-400" x-text="item.category"></p>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- Latest Highlights (shown on Home tab) -->
+    <div x-show="isActive('home')" x-transition class="px-4 mb-6">
+      <h3 class="text-base font-bold mb-3" style="color: var(--rolld-text);">Latest Highlights</h3>
+      <div class="scroll-x">
+        <div class="w-[260px] min-w-[260px] bg-white rounded-2xl overflow-hidden shadow-sm">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=180&fit=crop" alt="Sustainability" class="w-full h-[130px] object-cover">
+          <div class="p-3">
+            <p class="text-sm font-bold mb-1" style="color: var(--rolld-text);">Our Sustainability Promise</p>
+            <p class="text-xs text-gray-500 leading-snug">We're committed to reducing waste -- over 10,000 meals saved through our community program.</p>
+          </div>
+        </div>
+        <div class="w-[260px] min-w-[260px] bg-white rounded-2xl overflow-hidden shadow-sm">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=180&fit=crop" alt="New Items" class="w-full h-[130px] object-cover">
+          <div class="p-3">
+            <p class="text-sm font-bold mb-1" style="color: var(--rolld-text);">New Summer Menu</p>
+            <p class="text-xs text-gray-500 leading-snug">Fresh flavours for the season -- try our new mango salad and lychee iced tea.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NO sticky bottom CTA for logged-in users -->
+
+</body>
+</html>
